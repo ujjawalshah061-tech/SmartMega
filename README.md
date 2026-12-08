@@ -1,75 +1,54 @@
-# React + TypeScript + Vite
+# SmartMega — AI-Powered Smart Campus Portal
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+**SmartMega** is a role-based smart college management and academic assistance web platform built for **Mega National College** (BCA 7th Semester Project). It unifies student academic workflows, faculty assignment reviews, and campus administrative controls into a single responsive interface powered by **Google Gemini AI**.
 
-Currently, two official plugins are available:
+> **Achievement:** Awarded **2nd Place** in the BCA 7th Semester Project Showcase & Viva Evaluation.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+---
 
-## React Compiler
+## Key Features
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+### Student Portal
+- **Smart Academics (AI Study Kit):** Generates topic explanations, key revision points, practice MCQs, and structured study notes.
+- **Campus Helpdesk (AI Assistant):** Answers academic, exam, fee, and department queries grounded in Admin-verified college records.
+- **Smart Attendance & 80% Eligibility Guard:** Tracks attended vs. missed classes, calculates exact attendance percentages, enforces the 80% minimum eligibility threshold, and drafts recovery plans or leave applications.
+- **Notice Simplifier:** Summarizes lengthy official college circulars into concise, actionable bullet points.
+- **Assignment Submission:** Upload academic assignments and view instant status updates.
 
-## Expanding the ESLint configuration
+### Teacher Portal
+- **AI Assignment & PDF Audit:** Extracts plain text from uploaded student submissions and runs AI checks for topic relevance, completeness, and formatting issues before manual approval or rejection.
+- **Class & Submission Management:** Review student work, manage academic announcements, and monitor student engagement.
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+### Admin Portal
+- **Verified Campus Knowledge Base (Prompt-Level RAG):** Manage and publish verified college data (library books, IT labs, seminar halls, fee structures, and rules) that feeds directly into the AI assistant to prevent hallucinations.
+- **Campus Issue Router:** Track and assign reported facility or IT issues to the appropriate technical team.
+- **Role-Based Access Control:** Separate authenticated views and permissions for Students, Teachers, and Administrators.
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+---
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+## Tech Stack
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+- **Frontend:** React, TypeScript, Vite, Tailwind CSS, Lucide React Icons
+- **Backend:** Node.js, Express.js (RESTful APIs)
+- **Database & Storage:** SQLite (`megaconnect.db`) & Browser Storage (`localStorage` / `sessionStorage`)
+- **AI Integration:** Google Gemini API (`@google/genai`) with structured JSON outputs and local verified-record context injection
 
-```
+---
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+## Project Structure
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
-```
+```text
+SmartMega/
+├── public/                 # College branding assets (crest, logos, icons)
+├── server/                 # Node.js & Express backend + SQLite database
+│   ├── index.js
+│   └── package.json
+├── src/
+│   ├── components/         # Role dashboards, Attendance, StudyBuddy, Helpdesk, Notice & Resource views
+│   ├── services/           # geminiService.ts (AI prompts, schemas & RAG context injection)
+│   ├── types/              # TypeScript interfaces and campus data models
+│   ├── App.tsx
+│   └── main.tsx
+├── index.html
+├── package.json
+└── vite.config.ts
